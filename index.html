@@ -1,626 +1,420 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Applendit — Mobile Developer</title>
-  <meta name="description" content="Applendit is an independent mobile app developer creating useful, clean apps for Android and iOS." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applendit</title>
+<meta name="description" content="Applendit: Habil Gür'ün bağımsız mobil uygulama stüdyosu. Doodle Dash, Wordiva, Mindy Loops, Ezan Alarm ve Prayer Guide.">
+<meta name="theme-color" content="#12052A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --text:"Newsreader",Georgia,serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+/* Her dünyanın kendi renk takımı */
+[data-world="doodle"]{--bg:#12052A;--fg:#FFF1F7;--muted:#C9B3E6;--a:#FF7EB6;--b:#7CF2C9;--c:#FF9A3D;--on-a:#12052A}
+[data-world="wordiva"]{--bg:#080808;--fg:#F6EBD0;--muted:#B8A77C;--a:#E5B84B;--b:#8C7430;--c:#3A3A3A;--on-a:#080808}
+[data-world="mindy"]{--bg:#1B0A24;--fg:#F1E6FF;--muted:#BBA3DD;--a:#B58CFF;--b:#7A45E0;--c:#E1C8FF;--on-a:#1B0A24}
+[data-world="ezan"]{--bg:#FFD93B;--fg:#26303A;--muted:#4B4A1F;--a:#0A7899;--b:#E8890C;--c:#F28C0F;--on-a:#FFFFFF}
+[data-world="prayer"]{--bg:#0B6F7A;--fg:#FFFFFF;--muted:#CDE6E8;--a:#F3E6F0;--b:#7B5A78;--c:#1F2A5A;--on-a:#0B3F4A}
 
-    :root {
-      --bg: #f9f8f6;
-      --surface: #ffffff;
-      --text: #1a1918;
-      --muted: #6b6862;
-      --subtle: #b8b4ad;
-      --border: #e4e0d8;
-      --accent: #1a1918;
-      --accent-soft: #f0ede8;
-      --font: 'DM Sans', sans-serif;
-      --mono: 'DM Mono', monospace;
-    }
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--text);font-size:1.125rem;line-height:1.6;background:#12052A;color:#FFF1F7}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.display{font-family:var(--display);font-variation-settings:"wdth" 88;letter-spacing:-.025em;line-height:1}
 
-    html { scroll-behavior: smooth; }
+/* ---------- Hero ---------- */
+.hero{background:var(--bg);color:var(--fg);transition:background .6s var(--ease),color .6s var(--ease);min-height:100svh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.04em;text-decoration:none}
+.bar nav{display:flex;gap:22px;align-items:center;font-family:var(--display);font-size:.95rem}
+.bar nav a{text-decoration:none;opacity:.85}
+.bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.lang{font:inherit;background:none;color:inherit;border:1.5px solid currentColor;border-radius:99px;padding:4px 14px;cursor:pointer;opacity:.9}
+.lang:hover{opacity:1}
+.hero-main{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-block:32px 40px}
+.hero h1{font-size:clamp(3rem,8.4vw,7.2rem);font-weight:800;font-variation-settings:"wdth" 80}
+.hero .lead{max-width:34rem;margin-top:26px;color:var(--muted);font-size:1.25rem;transition:color .6s var(--ease)}
+.picker{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{font-family:var(--display);font-size:1rem;font-weight:600;display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
+.chip i{width:18px;height:18px;border-radius:50%;background:var(--dot);border:2px solid currentColor}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.stage{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:460px;margin-inline:auto;width:100%}
+.stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--a),transparent 62%),radial-gradient(circle at 70% 75%,var(--c),transparent 60%);opacity:.55;transition:opacity .6s}
+.stage .art{position:relative;width:78%;height:78%;display:grid;place-items:center}
+.stage .art img.icon{border-radius:22%}
+.stage .art img{max-height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.stage .art svg{width:100%;height:100%}
+.stage.swap .art{animation:pop .5s var(--ease)}
+@keyframes pop{from{transform:scale(.88) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.caption{margin-top:6px;text-align:center;min-height:5.2em}
+.caption b{display:block;font-family:var(--display);font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.caption span{display:block;color:var(--muted);max-width:26rem;margin-inline:auto}
+.caption a{display:inline-block;margin-top:8px;font-family:var(--display);font-weight:600}
 
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
+/* ---------- Dünyalar ---------- */
+.world{background:var(--bg);color:var(--fg);padding-block:clamp(72px,11vw,140px);position:relative;overflow:hidden}
+.world .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
+.world.flip .wrap>.copy{order:2}
+.world h2{font-size:clamp(2.8rem,7vw,5.8rem);font-weight:800}
+.who{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--a);margin-top:16px}
+.world p.desc{margin-top:18px;max-width:34rem;font-size:1.2rem}
+.facts{list-style:none;padding:0;margin-top:22px;display:grid;gap:8px;max-width:34rem}
+.facts li{padding-left:1.4em;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:.62em;height:.62em;background:var(--a)}
+.swatches{display:flex;gap:8px;margin-top:26px}
+.swatches span{width:34px;height:34px;border-radius:50%;border:2px solid var(--fg)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.btn{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;padding:14px 24px;border-radius:14px;background:var(--a);color:var(--on-a);display:inline-block;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.soon{font-family:var(--display);font-size:.95rem;color:var(--muted)}
+.visual{position:relative;display:grid;place-items:center;min-height:320px}
 
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2rem;
-      height: 60px;
-      background: rgba(249,248,246,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
+/* Doodle Dash: şekerli, kalın gölgeli */
+#doodledash .btn,#doodledash .shot{box-shadow:5px 5px 0 var(--b)}
+#doodledash .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;transform:rotate(-2.5deg)}
+#doodledash .shot{border-radius:20px;border:3px solid var(--fg);overflow:hidden;background:#2a1050;aspect-ratio:9/16}
+#doodledash .shot:nth-child(2){transform:translateY(26px)}
+#doodledash .shot img{width:100%;height:100%;object-fit:cover}
+#doodledash h2{color:var(--a)}
+/* Simgeler */
+.visual img.icon{width:min(300px,72%);border-radius:22%}
+/* Wordiva: siyah zemin, altın harf taşları */
+#wordiva{background:radial-gradient(circle at 15% 0%,#2b2b2b,transparent 45%),radial-gradient(circle at 90% 100%,rgba(229,184,75,.14),transparent 40%),var(--bg)}
+#wordiva h2{color:var(--a)}
+#wordiva .visual img.icon{box-shadow:0 0 0 2px var(--b),0 30px 80px rgba(229,184,75,.22)}
+/* Mindy: koyu mor zemin, neon halkalar */
+#mindy{background:radial-gradient(circle at 80% 50%,rgba(122,69,224,.28),transparent 45%),var(--bg)}
+#mindy h2{font-weight:300;font-variation-settings:"wdth" 100;letter-spacing:-.04em}
+#mindy .btn{border-radius:99px}
+#mindy .visual img.icon{box-shadow:0 0 90px rgba(181,140,255,.4)}
+/* Ezan Alarm: güneşli dört dilim */
+#ezan{background:linear-gradient(115deg,transparent 0 62%,rgba(10,120,153,.18) 62% 80%,rgba(242,140,15,.22) 80%),var(--bg)}
+#ezan .who{color:#7A3E00}
+#ezan .btn{box-shadow:5px 5px 0 var(--c)}
+#ezan .btn.ghost{box-shadow:none}
+#ezan .visual img.icon{box-shadow:0 24px 50px rgba(38,48,58,.3)}
+/* Prayer Guide: sade serif, sayfa çizgileri */
+#prayer{background-image:repeating-linear-gradient(transparent 0 47px,rgba(255,255,255,.08) 47px 48px);background-color:var(--bg)}
+#prayer h2{font-family:var(--text);font-weight:600;font-variation-settings:normal;letter-spacing:-.03em}
+#prayer .visual img.icon{box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#prayer .steps{display:grid;gap:10px;margin-top:26px;max-width:22rem}
+#prayer .steps div{background:var(--fg);color:var(--bg);font-family:var(--display);padding:12px 18px;border-radius:12px;font-weight:600}
+#prayer .steps div:nth-child(2){margin-left:28px;background:var(--a)}
+#prayer .steps div:nth-child(3){margin-left:56px;background:var(--b);color:#fff}
 
-    .nav-logo {
-      font-family: var(--mono);
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: var(--text);
-      text-decoration: none;
-    }
+/* ---------- Hakkımda & İletişim ---------- */
+.studio{background:#12052A;color:#FFF1F7;padding-block:clamp(72px,10vw,130px)}
+.studio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px)}
+.studio h2{font-size:clamp(2.4rem,5vw,4rem);font-weight:800}
+.studio p{margin-top:18px;max-width:32rem;color:#D9C8F0}
+.studio dl{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-family:var(--display)}
+.studio dt{color:#C9B3E6}
+.studio dd a{text-underline-offset:4px}
+form{display:grid;gap:16px;margin-top:26px}
+label{font-family:var(--display);font-size:.95rem;display:grid;gap:6px;color:#D9C8F0}
+input,textarea{font:inherit;font-size:1.05rem;color:#FFF1F7;background:#1c0b3d;border:2px solid #4a2f7a;border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #FF7EB6;border-color:transparent}
+form .btn{border:0;cursor:pointer;justify-self:start;background:#FF7EB6;color:#12052A;box-shadow:5px 5px 0 #7CF2C9}
+.note{font-family:var(--display);font-size:.9rem;color:#C9B3E6;min-height:1.4em}
+footer{background:#0b0319;color:#C9B3E6;padding-block:28px;font-family:var(--display);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* APPS DROPDOWN */
-    .nav-dropdown {
-      position: relative;
-    }
-
-    .nav-dropdown-toggle {
-      font-size: 14px;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: color 0.2s;
-      user-select: none;
-    }
-
-    .nav-dropdown-toggle:hover,
-    .nav-dropdown.open .nav-dropdown-toggle {
-      color: var(--text);
-    }
-
-    .nav-dropdown-toggle svg {
-      width: 12px;
-      height: 12px;
-      transition: transform 0.2s ease;
-      stroke: currentColor;
-    }
-
-    .nav-dropdown.open .nav-dropdown-toggle svg {
-      transform: rotate(180deg);
-    }
-
-    .nav-dropdown-menu {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      min-width: 200px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px;
-      box-shadow: 0 8px 32px rgba(26,25,24,0.10), 0 2px 8px rgba(26,25,24,0.06);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-6px);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .nav-dropdown.open .nav-dropdown-menu {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0);
-    }
-
-    .nav-dropdown-menu a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .nav-dropdown-menu a:hover {
-      background: var(--accent-soft);
-      color: var(--text);
-    }
-
-    .app-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 14px;
-    }
-
-    .app-info {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .app-name {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .app-desc {
-      font-size: 11px;
-      color: var(--subtle);
-      line-height: 1.2;
-    }
-
-    /* SECTIONS */
-    section { padding: 7rem 2rem; max-width: 720px; margin: 0 auto; }
-
-    /* HERO */
-    #hero {
-      padding-top: 10rem;
-      padding-bottom: 6rem;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      padding: 4px 12px;
-      margin-bottom: 2rem;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 300;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-      color: var(--text);
-    }
-
-    h1 em {
-      font-style: italic;
-      font-weight: 300;
-    }
-
-    .hero-sub {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 480px;
-      margin-bottom: 2.5rem;
-      font-weight: 300;
-    }
-
-    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 24px;
-      border-radius: 100px;
-      font-size: 14px;
-      font-weight: 400;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-    }
-    .btn-primary:hover { opacity: 0.85; }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { background: var(--accent-soft); }
-
-    /* DIVIDER */
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: var(--border);
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* ABOUT */
-    .section-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin-bottom: 2rem;
-    }
-
-    h2 {
-      font-size: 1.9rem;
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-      line-height: 1.25;
-    }
-
-    .about-body p {
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 1rem;
-      font-size: 1.05rem;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-top: 2.5rem;
-    }
-
-    .info-cell {
-      background: var(--surface);
-      padding: 1.25rem 1.5rem;
-    }
-
-    .info-cell .label {
-      font-size: 11px;
-      font-family: var(--mono);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin-bottom: 4px;
-    }
-
-    .info-cell .value {
-      font-size: 14px;
-      color: var(--text);
-      font-weight: 400;
-    }
-
-    /* CONTACT */
-    .contact-intro {
-      font-size: 1.05rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 2.5rem;
-    }
-
-    form { display: flex; flex-direction: column; gap: 16px; }
-
-    .field-group { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-    label {
-      font-size: 13px;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    input, textarea {
-      width: 100%;
-      font-family: var(--font);
-      font-size: 14px;
-      font-weight: 300;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      outline: none;
-      transition: border-color 0.2s;
-      resize: vertical;
-    }
-
-    input:focus, textarea:focus { border-color: var(--muted); }
-
-    textarea { min-height: 120px; }
-
-    .btn-submit {
-      align-self: flex-start;
-      background: var(--text);
-      color: var(--bg);
-      border: none;
-      padding: 11px 28px;
-      border-radius: 100px;
-      font-family: var(--font);
-      font-size: 14px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    .btn-submit:hover { opacity: 0.8; }
-
-    .form-note {
-      font-size: 12px;
-      color: var(--subtle);
-      margin-top: 4px;
-    }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 760px;
-      margin: 0 auto;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-left {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--subtle);
-    }
-
-    .footer-right {
-      font-size: 12px;
-      color: var(--subtle);
-    }
-
-    .footer-right a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .footer-right a:hover { color: var(--text); }
-
-    /* TOAST */
-    #toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--text);
-      color: var(--bg);
-      padding: 12px 24px;
-      border-radius: 100px;
-      font-size: 14px;
-      transition: transform 0.3s ease;
-      z-index: 999;
-      white-space: nowrap;
-    }
-    #toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* ANIMATIONS */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 600px) {
-      nav { padding: 0 1.25rem; }
-      section { padding: 5rem 1.25rem; }
-      .field-group { grid-template-columns: 1fr; }
-      .info-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 2.2rem; }
-      .nav-links { gap: 1.25rem; }
-    }
-  </style>
+@media (max-width:860px){
+  .hero-main,.world .wrap,.studio .wrap{grid-template-columns:1fr}
+  .world.flip .wrap>.copy{order:0}
+  .stage{max-width:340px}
+  .bar nav a.hide-sm{display:none}
+  #doodledash .shots{max-width:420px;margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
 
-  <nav>
-    <a href="#hero" class="nav-logo">applendit</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
+<!-- ============ HERO ============ -->
+<header class="hero" id="top" data-world="doodle">
+  <div class="wrap bar">
+    <a class="logo" href="#top">applendit</a>
+    <nav aria-label="Ana menü">
+      <a class="hide-sm" href="#doodledash" data-tr="Dünyalar" data-en="Worlds">Dünyalar</a>
+      <a class="hide-sm" href="#hakkimda" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      <a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a>
+      <button class="lang" id="lang" type="button" aria-label="Dil / Language">EN</button>
+    </nav>
+  </div>
 
-      <!-- APPS DROPDOWN -->
-      <li class="nav-dropdown" id="appsDropdown">
-        <div class="nav-dropdown-toggle" id="appsToggle">
-          Apps
-          <svg viewBox="0 0 12 12" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="2,4 6,8 10,4"/>
-          </svg>
-        </div>
-        <div class="nav-dropdown-menu">
-          <a href="https://applendit.github.io/ezan_alarm/" target="_blank" rel="noopener">
-            <div class="app-icon">🕌</div>
-            <div class="app-info">
-              <span class="app-name">Ezan Alarm</span>
-              <span class="app-desc">Prayer time alerts</span>
-            </div>
-          </a>
-          <a href="https://applendit.github.io/prayer_guide" target="_blank" rel="noopener">
-            <div class="app-icon">🤲</div>
-            <div class="app-info">
-              <span class="app-name">Prayer Guide</span>
-              <span class="app-desc">Daily prayer guide</span>
-            </div>
-          </a>
-          <a href="https://applendit.github.io/wordiva" target="_blank" rel="noopener">
-            <div class="app-icon">🔠</div>
-            <div class="app-info">
-              <span class="app-name">Wordiva</span>
-              <span class="app-desc">Word Puzzle Game</span>
-            </div>
-          </a>
-                    <a href="https://applendit.github.io/mindy" target="_blank" rel="noopener">
-            <div class="app-icon">➿</div>
-            <div class="app-info">
-              <span class="app-name">Mindy Loops</span>
-              <span class="app-desc">Loop Puzzle Game</span>
-            </div>
-          </a>
-                    <a href="https://applendit.github.io/doodledash" target="_blank" rel="noopener">
-            <div class="app-icon">🐰</div>
-            <div class="app-info">
-              <span class="app-name">Doodle Dash</span>
-              <span class="app-desc">Run Mochi Run</span>
-            </div>
-          </a>
-        </div>
-      </li>
-      <!-- END APPS DROPDOWN -->
-
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <section id="hero">
-    <div class="hero-tag">Independent Mobile Developer</div>
-    <h1>Apps built with<br /><em>care & clarity.</em></h1>
-    <p class="hero-sub">Applendit creates focused, well-crafted mobile applications for Android and iOS. Simple interfaces. Reliable performance.</p>
-    <div class="btn-group">
-      <a href="#contact" class="btn btn-primary">Get in touch</a>
-      <a href="#about" class="btn btn-outline">Learn more</a>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section id="about">
-    <p class="section-label">About</p>
-    <h2>Hello, I'm Habil.</h2>
-    <div class="about-body fade-in">
-      <p>I'm an independent mobile app developer operating under the name <strong>Applendit</strong>. I focus on building apps that are intuitive and purposeful — software that gets out of the way and just works.</p>
-      <p>From concept to publication on Google Play and the App Store, I handle the full development lifecycle. Every app I release reflects a commitment to clean design and thoughtful user experience.</p>
-      <p>If you have a project in mind, an idea you'd like to explore, or a question about one of my apps, feel free to reach out.</p>
-    </div>
-
-    <div class="info-grid fade-in">
-      <div class="info-cell">
-        <div class="label">Developer</div>
-        <div class="value">Applendit</div>
-      </div>
-      <div class="info-cell">
-        <div class="label">Legal name</div>
-        <div class="value">Habil Gür</div>
-      </div>
-      <div class="info-cell">
-        <div class="label">Platform</div>
-        <div class="value">Google Play · App Store</div>
-      </div>
-      <div class="info-cell">
-        <div class="label">Email</div>
-        <div class="value"><a href="mailto:applendit@gmail.com" style="color:inherit;">applendit@gmail.com</a></div>
+  <div class="wrap hero-main">
+    <div>
+      <h1 data-tr="Beş uygulama, beş ruh hâli." data-en="Five apps, five moods.">Beş uygulama, beş ruh hâli.</h1>
+      <p class="lead" data-tr="Applendit, Habil Gür'ün tek kişilik stüdyosu. Her uygulamanın kendi karakteri ve kendi renkleri var. Birini seç, sayfa onun dünyasına dönsün."
+         data-en="Applendit is Habil Gür's one-person studio. Every app has its own character and its own colors. Pick one and the page turns into its world.">Applendit, Habil Gür'ün tek kişilik stüdyosu. Her uygulamanın kendi karakteri ve kendi renkleri var. Birini seç, sayfa onun dünyasına dönsün.</p>
+      <div class="picker" role="group" aria-label="Dünya seç">
+        <button class="chip" type="button" data-pick="doodle" aria-pressed="true" style="--dot:#FF7EB6"><i></i>Doodle Dash</button>
+        <button class="chip" type="button" data-pick="wordiva" aria-pressed="false" style="--dot:#E5B84B"><i></i>Wordiva</button>
+        <button class="chip" type="button" data-pick="mindy" aria-pressed="false" style="--dot:#B58CFF"><i></i>Mindy Loops</button>
+        <button class="chip" type="button" data-pick="ezan" aria-pressed="false" style="--dot:#FFD93B"><i></i>Ezan Alarm</button>
+        <button class="chip" type="button" data-pick="prayer" aria-pressed="false" style="--dot:#0B6F7A"><i></i>Prayer Guide</button>
       </div>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section id="contact">
-    <p class="section-label">Contact</p>
-    <h2>Let's talk.</h2>
-    <p class="contact-intro">Questions about an app, a collaboration idea, or anything else — send a message and I'll get back to you.</p>
-
-    <form id="contact-form" class="fade-in">
-      <div class="field-group">
-        <div>
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Your name" required />
-        </div>
-        <div>
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" required />
-        </div>
-      </div>
-      <div>
-        <label for="subject">Subject</label>
-        <input type="text" id="subject" name="subject" placeholder="What's this about?" />
-      </div>
-      <div>
-        <label for="message">Message</label>
-        <textarea id="message" name="message" placeholder="Your message…" required></textarea>
-      </div>
-      <button type="submit" class="btn-submit">Send message</button>
-      <p class="form-note">Or email directly: <a href="mailto:applendit@gmail.com" style="color:var(--muted);">applendit@gmail.com</a></p>
-    </form>
-  </section>
-
-  <footer>
-    <div class="footer-left">© 2025 Applendit · Habil Gür</div>
-    <div class="footer-right">
-      <a href="mailto:applendit@gmail.com">applendit@gmail.com</a>
+    <div>
+      <div class="stage" id="stage"><div class="art" id="art"></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
     </div>
-  </footer>
+  </div>
+</header>
 
-  <div id="toast">Message sent — I'll be in touch!</div>
+<main>
+<!-- ============ DOODLE DASH ============ -->
+<section class="world" id="doodledash" data-world="doodle">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Doodle Dash</h2>
+      <p class="who" data-tr="Mochi tavşan: dışı tatlı, içi kaos." data-en="Mochi the bunny: cute outside, chaos inside.">Mochi tavşan: dışı tatlı, içi kaos.</p>
+      <p class="desc" data-tr="Mochi'yi şeker dünyalarında koştur, düşmanları ez, havuç topla. Tek dokunuşla oynanan hızlı bir sonsuz koşu oyunu."
+         data-en="Run Mochi through candy worlds, squish enemies and collect carrots. A fast endless runner you play with one tap.">Mochi'yi şeker dünyalarında koştur, düşmanları ez, havuç topla. Tek dokunuşla oynanan hızlı bir sonsuz koşu oyunu.</p>
+      <ul class="facts">
+        <li data-tr="5 dünya, 50 bölüm, 150 yıldız" data-en="5 worlds, 50 levels, 150 stars">5 dünya, 50 bölüm, 150 yıldız</li>
+        <li data-tr="Ez, sıyır, kombo yap: Rush göstergesi skoru katlar" data-en="Squish, graze, chain combos: the Rush meter multiplies your score">Ez, sıyır, kombo yap: Rush göstergesi skoru katlar</li>
+        <li data-tr="Günlük görev, lig ve yarış modları" data-en="Daily, League and Race modes">Günlük görev, lig ve yarış modları</li>
+      </ul>
+      <div class="swatches" aria-hidden="true"><span style="background:#12052A"></span><span style="background:#FF7EB6"></span><span style="background:#7CF2C9"></span><span style="background:#FF9A3D"></span></div>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.applendit.doodledash" data-tr="Google Play'de indir" data-en="Get it on Google Play">Google Play'de indir</a>
+        <a class="btn ghost" href="https://applendit.github.io/doodledash/" data-tr="Oyun sayfası" data-en="Game page">Oyun sayfası</a>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="shots">
+        <div class="shot"><img src="https://applendit.github.io/doodledash/assets/s01.jpg" alt="Doodle Dash oyun ekranı" loading="lazy" onerror="this.remove()"></div>
+        <div class="shot"><img src="https://applendit.github.io/doodledash/assets/s04.jpg" alt="Doodle Dash oyun ekranı" loading="lazy" onerror="this.remove()"></div>
+        <div class="shot"><img src="https://applendit.github.io/doodledash/assets/s07.jpg" alt="Doodle Dash oyun ekranı" loading="lazy" onerror="this.remove()"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <script>
-    // Scroll fade-in
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+<!-- ============ WORDIVA ============ -->
+<section class="world flip" id="wordiva" data-world="wordiva">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Wordiva</h2>
+      <p class="who" data-tr="Her gezegende kurtarılmayı bekleyen bir karakter var." data-en="Every planet has a character waiting to be rescued.">Her gezegende kurtarılmayı bekleyen bir karakter var.</p>
+      <p class="desc" data-tr="Harfleri birleştir, kelimeleri bul, galaksileri fethet. Tek başına ilerle ya da dünyanın dört yanındaki oyuncularla yarış."
+         data-en="Connect letters, find words, conquer galaxies. Play solo or race players from around the world.">Harfleri birleştir, kelimeleri bul, galaksileri fethet. Tek başına ilerle ya da dünyanın dört yanındaki oyuncularla yarış.</p>
+      <ul class="facts">
+        <li data-tr="10 galaksi, 100 gezegen, Türkçe ve İngilizce kelime havuzu" data-en="10 galaxies, 100 planets, Turkish and English word banks">10 galaksi, 100 gezegen, Türkçe ve İngilizce kelime havuzu</li>
+        <li data-tr="Arena'da 5 kişiye kadar canlı maç, 1'e 1 meydan okuma" data-en="Live Arena matches for up to 5 players, plus 1v1 challenges">Arena'da 5 kişiye kadar canlı maç, 1'e 1 meydan okuma</li>
+        <li data-tr="Her gün 06:00'da yeni bir günlük bulmaca ve ortak liderlik tablosu" data-en="A new daily puzzle at 06:00 with a shared leaderboard">Her gün 06:00'da yeni bir günlük bulmaca ve ortak liderlik tablosu</li>
+      </ul>
+      <div class="swatches" aria-hidden="true"><span style="background:#080808"></span><span style="background:#E5B84B"></span><span style="background:#8C7430"></span><span style="background:#3A3A3A"></span></div>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.applendit.wordiva" data-tr="Google Play'de indir" data-en="Get it on Google Play">Google Play'de indir</a>
+        <a class="btn ghost" href="https://applendit.github.io/wordiva" data-tr="Oyun sayfası" data-en="Game page">Oyun sayfası</a>
+      </div>
+    </div>
+    <div class="visual">
+      <img class="icon" src="assets/wordiva.png" alt="Wordiva simgesi" loading="lazy" onerror="this.remove()">
+    </div>
+  </div>
+</section>
 
-    // Form submit (static — opens mail client as fallback)
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const subject = document.getElementById('subject').value;
-      const message = document.getElementById('message').value;
+<!-- ============ MINDY LOOPS ============ -->
+<section class="world" id="mindy" data-world="mindy">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Mindy Loops</h2>
+      <p class="who" data-tr="Karakter yok; ışıktan örülmüş bir döngü var." data-en="No character here, just a loop woven from light.">Karakter yok; ışıktan örülmüş bir döngü var.</p>
+      <p class="desc" data-tr="Karoları birleştirip döngüleri tamamla. Zamanlayıcı yok, baskı yok. Sadece sen, ızgara ve sakin bir müzik."
+         data-en="Connect tiles and close the loops. No timer, no pressure. Just you, the grid and quiet music.">Karoları birleştirip döngüleri tamamla. Zamanlayıcı yok, baskı yok. Sadece sen, ızgara ve sakin bir müzik.</p>
+      <ul class="facts">
+        <li data-tr="Her seviyede yeni bir renk paleti: adaçayı, petrol mavisi, lavanta" data-en="A new palette every level: sage, deep teal, lavender">Her seviyede yeni bir renk paleti: adaçayı, petrol mavisi, lavanta</li>
+        <li data-tr="Doğru bağlantıda hafif bir titreşim; müzik isteğe bağlı" data-en="A gentle pulse on every correct connection; music is optional">Doğru bağlantıda hafif bir titreşim; müzik isteğe bağlı</li>
+        <li data-tr="İlerlemen kaydedilir, kaldığın yerden devam edersin" data-en="Progress is saved, so you resume where you stopped">İlerlemen kaydedilir, kaldığın yerden devam edersin</li>
+      </ul>
+      <div class="swatches" aria-hidden="true"><span style="background:#1B0A24"></span><span style="background:#7A45E0"></span><span style="background:#B58CFF"></span><span style="background:#E1C8FF"></span></div>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.applendit.mindy" data-tr="Google Play'de indir" data-en="Get it on Google Play">Google Play'de indir</a>
+        <a class="btn ghost" href="https://applendit.github.io/mindy" data-tr="Oyun sayfası" data-en="Game page">Oyun sayfası</a>
+      </div>
+    </div>
+    <div class="visual"><img class="icon" src="assets/mindy.png" alt="Mindy Loops uygulama simgesi" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</section>
 
-      const mailto = `mailto:applendit@gmail.com?subject=${encodeURIComponent(subject || 'Contact from website')}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
-      window.location.href = mailto;
+<!-- ============ EZAN ALARM ============ -->
+<section class="world flip" id="ezan" data-world="ezan">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Ezan Alarm</h2>
+      <p class="who" data-tr="Seni takip eden bir çalar saat: vakti kaçırma." data-en="An alarm clock that follows you: never miss a prayer time.">Seni takip eden bir çalar saat: vakti kaçırma.</p>
+      <p class="desc" data-tr="Namaz vakitlerini nerede olursan ol otomatik hatırlatır. Seyahatte konumunu takip eder, vakitleri kendisi günceller."
+         data-en="Reminds you of prayer times automatically, wherever you are. It follows your location when you travel and updates the times itself.">Namaz vakitlerini nerede olursan ol otomatik hatırlatır. Seyahatte konumunu takip eder, vakitleri kendisi günceller.</p>
+      <ul class="facts">
+        <li data-tr="Sabah, öğle, ikindi, akşam ve yatsı için ezan bildirimleri" data-en="Alerts for Fajr, Dhuhr, Asr, Maghrib and Isha">Sabah, öğle, ikindi, akşam ve yatsı için ezan bildirimleri</li>
+        <li data-tr="Kıble pusulası, yakındaki camiler, Ramazan imsakiyesi" data-en="Qibla compass, nearby mosques, Ramadan schedule">Kıble pusulası, yakındaki camiler, Ramazan imsakiyesi</li>
+        <li data-tr="Kur'an-ı Kerim, Esmaülhüsna; internetsiz de vakitleri gösterir" data-en="The Quran and the 99 Names; shows times offline too">Kur'an-ı Kerim, Esmaülhüsna; internetsiz de vakitleri gösterir</li>
+      </ul>
+      <div class="swatches" aria-hidden="true"><span style="background:#FFD93B"></span><span style="background:#0A7899"></span><span style="background:#F28C0F"></span><span style="background:#26303A"></span></div>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.applendit.athan7_5" data-tr="Google Play'de indir" data-en="Get it on Google Play">Google Play'de indir</a>
+        <a class="btn ghost" href="https://applendit.github.io/ezan_alarm/" data-tr="Uygulama sayfası" data-en="App page">Uygulama sayfası</a>
+      </div>
+    </div>
+    <div class="visual"><img class="icon" src="assets/ezan-alarm.png" alt="Ezan Alarm uygulama simgesi" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</section>
 
-      const toast = document.getElementById('toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3500);
-      this.reset();
+<!-- ============ PRAYER GUIDE ============ -->
+<section class="world" id="prayer" data-world="prayer">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Prayer Guide</h2>
+      <p class="who" data-tr="Sade bir rehber, sayfa çevirir gibi adım adım." data-en="A plain guide, one step at a time, like turning pages.">Sade bir rehber, sayfa çevirir gibi adım adım.</p>
+      <p class="desc" data-tr="Abdesti, namazı, duaları ve sureleri öğren. Sade, internetsiz ve hesap açmadan çalışır."
+         data-en="Learn wudu, prayer, duas and surahs. Simple, offline, and no account needed.">Abdesti, namazı, duaları ve sureleri öğren. Sade, internetsiz ve hesap açmadan çalışır.</p>
+      <ul class="facts">
+        <li data-tr="Beş vakit namaz için farz ve sünnet adımları" data-en="Fard and Sunnah steps for all five daily prayers">Beş vakit namaz için farz ve sünnet adımları</li>
+        <li data-tr="Resimli abdest ve duruş anlatımı" data-en="Illustrated wudu and posture guides">Resimli abdest ve duruş anlatımı</li>
+        <li data-tr="Dualar ve sureler Arapça metin ve okunuşuyla; Türkçe ve İngilizce" data-en="Duas and surahs with Arabic text and transliteration; Turkish and English">Dualar ve sureler Arapça metin ve okunuşuyla; Türkçe ve İngilizce</li>
+      </ul>
+      <div class="steps" aria-hidden="true"><div data-tr="Abdest" data-en="Wudu">Abdest</div><div data-tr="Namaz" data-en="Salah">Namaz</div><div data-tr="Dua" data-en="Dua">Dua</div></div>
+      <div class="actions">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.applendit.namaz_dua_sure" data-tr="Google Play'de indir" data-en="Get it on Google Play">Google Play'de indir</a>
+        <a class="btn ghost" href="https://applendit.github.io/prayer_guide" data-tr="Uygulama sayfası" data-en="App page">Uygulama sayfası</a>
+      </div>
+    </div>
+    <div class="visual"><img class="icon" src="assets/prayer-guide.png" alt="Prayer Guide uygulama simgesi" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</section>
+
+<!-- ============ HAKKIMDA & İLETİŞİM ============ -->
+<section class="studio">
+  <div class="wrap">
+    <div id="hakkimda">
+      <h2 data-tr="Merhaba, ben Habil." data-en="Hi, I'm Habil.">Merhaba, ben Habil.</h2>
+      <p data-tr="Applendit adıyla çalışan bağımsız bir mobil uygulama geliştiricisiyim. Fikirden Google Play'e kadar her adımı kendim yapıyorum. Uygulamalarımın amacı sade kalmak ve işini yapıp çekilmek."
+         data-en="I'm an independent mobile developer working as Applendit. I handle every step myself, from the first idea to Google Play. My apps aim to stay simple, do their job and get out of the way.">Applendit adıyla çalışan bağımsız bir mobil uygulama geliştiricisiyim. Fikirden Google Play'e kadar her adımı kendim yapıyorum. Uygulamalarımın amacı sade kalmak ve işini yapıp çekilmek.</p>
+      <dl>
+        <dt data-tr="Geliştirici" data-en="Developer">Geliştirici</dt><dd>Applendit</dd>
+        <dt data-tr="Yasal ad" data-en="Legal name">Yasal ad</dt><dd>Habil Gür</dd>
+        <dt data-tr="E-posta" data-en="Email">E-posta</dt><dd><a href="mailto:applendit@gmail.com">applendit@gmail.com</a></dd>
+      </dl>
+    </div>
+    <div id="iletisim">
+      <h2 data-tr="Yaz bana." data-en="Write to me.">Yaz bana.</h2>
+      <p data-tr="Bir uygulama hakkında soru, işbirliği fikri ya da hata bildirimi: hepsi olur." data-en="A question about an app, a collaboration idea or a bug report: all welcome.">Bir uygulama hakkında soru, işbirliği fikri ya da hata bildirimi: hepsi olur.</p>
+      <form id="form">
+        <label><span data-tr="Adın" data-en="Your name">Adın</span><input name="name" required autocomplete="name"></label>
+        <label><span data-tr="Konu" data-en="Subject">Konu</span><input name="subject" required></label>
+        <label><span data-tr="Mesajın" data-en="Your message">Mesajın</span><textarea name="message" required></textarea></label>
+        <button class="btn" type="submit" data-tr="E-posta uygulamasında aç" data-en="Open in email app">E-posta uygulamasında aç</button>
+        <p class="note" id="note" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Applendit, Habil Gür</span>
+    <a href="mailto:applendit@gmail.com">applendit@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var lang = 'tr';
+  try{ var s = localStorage.getItem('lang'); if(s) lang = s; else if(!/^tr/i.test(navigator.language||'')) lang = 'en'; }catch(e){}
+
+  var worlds = {
+    doodle: { name:'Doodle Dash', href:'#doodledash',
+      img:'https://applendit.github.io/doodledash/assets/mascot.png',
+      tr:'Mochi tavşan: tatlı görünür, koşarken kaos çıkarır.', en:'Mochi looks sweet and causes chaos at full speed.' },
+    wordiva: { name:'Wordiva', href:'#wordiva',
+      img:'assets/wordiva.png', icon:true,
+      tr:'Her gezegende kurtarılmayı bekleyen bir karakter var.', en:'Every planet has a character waiting to be rescued.' },
+    mindy: { name:'Mindy Loops', href:'#mindy', img:'assets/mindy.png', icon:true,
+      tr:'Karakter yok; ışıktan örülmüş bir döngü var.', en:'No character here, just a loop woven from light.' },
+    ezan: { name:'Ezan Alarm', href:'#ezan',
+      img:'assets/ezan-alarm.png', icon:true,
+      tr:'Seni takip eden bir çalar saat: vakti kaçırma.', en:'An alarm clock that follows you: never miss a prayer time.' },
+    prayer: { name:'Prayer Guide', href:'#prayer',
+      img:'assets/prayer-guide.png', icon:true,
+      tr:'Sade bir rehber, sayfa çevirir gibi adım adım.', en:'A plain guide, one step at a time, like turning pages.' }
+  };
+
+  var hero = document.getElementById('top');
+  var stage = document.getElementById('stage');
+  var art = document.getElementById('art');
+  var caption = document.getElementById('caption');
+  var current = 'doodle';
+
+  function renderStage(){
+    var w = worlds[current];
+    art.innerHTML = '<img'+(w.icon?' class="icon"':'')+' src="'+w.img+'" alt="'+w.name+'">';
+    var img = art.querySelector('img');
+    if(img) img.onerror = function(){ this.remove(); art.innerHTML = '<b class="display" style="font-size:3rem">'+w.name+'</b>'; };
+    caption.innerHTML = '<b>'+w.name+'</b><span>'+w[lang]+'</span><a href="'+w.href+'">'+(lang==='tr'?'Bu dünyaya git':'Go to this world')+'</a>';
+  }
+
+  function pick(id){
+    current = id;
+    hero.setAttribute('data-world', id);
+    document.querySelectorAll('.chip').forEach(function(c){
+      c.setAttribute('aria-pressed', c.dataset.pick===id ? 'true':'false');
     });
+    stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap');
+    renderStage();
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', getComputedStyle(hero).backgroundColor);
+  }
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click', function(){ pick(c.dataset.pick); });
+  });
 
-    // Apps dropdown toggle
-    const appsDropdown = document.getElementById('appsDropdown');
-    const appsToggle = document.getElementById('appsToggle');
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-tr]').forEach(function(el){ el.textContent = el.getAttribute('data-'+l); });
+    document.getElementById('lang').textContent = l==='tr' ? 'EN' : 'TR';
+    document.querySelector('.picker').setAttribute('aria-label', l==='tr' ? 'Dünya seç':'Pick a world');
+    document.querySelector('meta[name="description"]').setAttribute('content', l==='tr'
+      ? "Applendit: Habil Gür'ün bağımsız mobil uygulama stüdyosu. Doodle Dash, Wordiva, Mindy Loops, Ezan Alarm ve Prayer Guide."
+      : "Applendit: Habil Gür's independent mobile app studio. Doodle Dash, Wordiva, Mindy Loops, Ezan Alarm and Prayer Guide.");
+    try{ localStorage.setItem('lang', l); }catch(e){}
+    renderStage();
+  }
+  document.getElementById('lang').addEventListener('click', function(){ setLang(lang==='tr'?'en':'tr'); });
 
-    appsToggle.addEventListener('click', function(e) {
-      e.stopPropagation();
-      appsDropdown.classList.toggle('open');
-    });
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target.elements, n = f['name'].value.trim(), s = f['subject'].value.trim(), m = f['message'].value.trim();
+    var body = m + '\n\n' + n;
+    location.href = 'mailto:applendit@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(body);
+    document.getElementById('note').textContent = lang==='tr'
+      ? 'E-posta uygulaman açılmazsa applendit@gmail.com adresine yazabilirsin.'
+      : 'If your email app does not open, write to applendit@gmail.com.';
+  });
 
-    // Close dropdown when clicking outside
-    document.addEventListener('click', function() {
-      appsDropdown.classList.remove('open');
-    });
-
-    // Prevent dropdown menu clicks from closing it
-    appsDropdown.querySelector('.nav-dropdown-menu').addEventListener('click', function(e) {
-      e.stopPropagation();
-    });
-  </script>
+  setLang(lang);
+  pick('doodle');
+})();
+</script>
 </body>
 </html>
