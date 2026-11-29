@@ -8,23 +8,36 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--mag:#FF2E93;--cy:#19F0D2;--mute:#cdbbf0}
+:root{--mag:#FF2E93;--cy:#19F0D2;--yel:#FFE14D;--mute:#cdbbf0;--card:rgba(255,255,255,.05);--border:rgba(255,255,255,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Nunito','Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,#14062E,#1d0a45);color:#fff;line-height:1.7;min-height:100vh}
-.wrap{max-width:820px;margin:0 auto;padding:32px 22px 80px}
+body{font-family:'Nunito','Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,#14062E,#1d0a45);color:#fff;line-height:1.75;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:36px 22px 90px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;gap:12px;flex-wrap:wrap}
-.back{font-weight:800;color:var(--cy);text-decoration:none}
+.back{font-weight:800;color:var(--cy);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:transform .15s}
+.back:hover{transform:translateX(-3px)}
 .lang{display:flex;border:1.5px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--mute);font:800 .78rem 'Nunito',sans-serif;padding:6px 14px;cursor:pointer}
 .lang button.on{background:var(--mag);color:#fff}
-h1{font-family:'Montserrat',Impact,sans-serif;font-style:italic;font-weight:900;font-size:clamp(2rem,6vw,3rem);text-transform:uppercase;text-shadow:-3px 2px 0 var(--mag),3px -2px 0 var(--cy);margin-bottom:8px}
-h2{font-size:1.25rem;margin:30px 0 8px;color:var(--cy)}
-p,li{color:#e6dcfa}
-ul{padding-left:22px;margin:6px 0}
-.upd{color:var(--mute);margin-bottom:20px}
-.note{background:rgba(255,225,77,.1);border:1px solid rgba(255,225,77,.4);border-radius:12px;padding:12px 16px;margin:20px 0;color:#ffe9a0;font-size:.92rem}
+h1{font-family:'Montserrat',Impact,sans-serif;font-style:italic;font-weight:900;font-size:clamp(2rem,6vw,3.2rem);text-transform:uppercase;text-shadow:-3px 2px 0 var(--mag),3px -2px 0 var(--cy);margin-bottom:8px}
+h2{font-size:1.3rem;margin:32px 0 10px;color:var(--cy);display:flex;align-items:center;gap:8px}
+h2::before{content:"✦";color:var(--mag);font-size:1rem}
+p,li{color:#e6dcfa;font-size:1rem}
+ul{padding-left:22px;margin:8px 0 14px}
+li{margin-bottom:6px}
+.upd{color:var(--mute);margin-bottom:22px;font-weight:700}
+.box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin:18px 0}
+.box-highlight{background:rgba(25,240,210,.08);border-color:rgba(25,240,210,.35)}
+.box-warn{background:rgba(255,225,77,.08);border-color:rgba(255,225,77,.35)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-right:6px}
+.badge-green{background:rgba(25,240,210,.2);color:var(--cy);border:1px solid var(--cy)}
+.badge-pink{background:rgba(255,46,147,.2);color:#ff7dc4;border:1px solid var(--mag)}
+.badge-yellow{background:rgba(255,225,77,.2);color:var(--yel);border:1px solid var(--yel)}
 .lg{display:none}.lg.on{display:block}
-a{color:var(--cy)}
+a{color:var(--cy);text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline}
+code{background:rgba(255,255,255,.1);padding:2px 6px;border-radius:6px;font-size:.9em;color:var(--yel)}
+.contact-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--mag),#b1157a);color:#fff;padding:10px 20px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:10px;box-shadow:0 6px 20px rgba(255,46,147,.35)}
+.contact-btn:hover{transform:translateY(-2px);color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
@@ -38,72 +51,164 @@ a{color:var(--cy)}
 <div class="lg on" id="en">
 <h1>Privacy Policy</h1>
 <p class="upd">Last updated: November 29, 2026</p>
-<p>This Privacy Policy explains how Doodle Dash ("the Game", "we") handles information when you play the Game on Android.</p>
+<p>Welcome to <b>Doodle Dash</b> ("the Game", "we", "us", or "our"). We are dedicated to providing a fun, vibrant endless runner experience while protecting your privacy and being fully transparent about how information is handled when you download, install, or play the Game on Android or other platforms.</p>
 
-<h2>1. Information we collect</h2>
+<h2>1. Information We Collect and Process</h2>
+<p>To run the Game smoothly, save your accomplishments, provide optional ads and rewards, and support in-app purchases, we process the following categories of data:</p>
+
 <ul>
-  <li><b>Gameplay data:</b> progress, scores, levels, stars, in-game currency and cosmetic selections, stored to save your progress.</li>
-  <li><b>Device and technical data:</b> device model, OS version, language, crash logs and performance data, used to keep the Game stable.</li>
-  <li><b>Advertising data:</b> if the Game shows ads (for example rewarded videos), our advertising partners may process an advertising ID and related technical data.</li>
+  <li>
+    <span class="badge badge-green">Gameplay</span>
+    <b>Game Progress &amp; Player State:</b> Level completions, stars collected (up to 150 stars across 5 themed worlds), high scores, combo stats, collected carrots and crystals, unlocked mascots (Mochi, Boba, Jelly, Pipo, Pango), and equipped styles/cosmetics. These are saved locally on your device (via SharedPreferences) and synchronized to the cloud when connected.
+  </li>
+  <li>
+    <span class="badge badge-pink">Account</span>
+    <b>Pseudo-Anonymous User ID:</b> We do not require registration with your real name, email, or social media profile to play. When cloud sync is active, Google Firebase Authentication assigns a random, pseudonymous User Identifier (UID) to securely link your progress, achievements, and cloud backups in Firebase Firestore (<code>players/{uid}</code>).
+  </li>
+  <li>
+    <span class="badge badge-yellow">Billing</span>
+    <b>In-App Purchases (IAP):</b> When you purchase in-game crystals, cosmetic bundles, or ad removal through Google Play Billing, the transaction is processed directly by the Google Play Store. <b>We never collect, process, or store credit card numbers, bank details, or billing addresses.</b> Google Play only provides us with purchase tokens, order IDs, and product identifiers to grant your virtual items.
+  </li>
+  <li>
+    <span class="badge badge-pink">Ads &amp; Analytics</span>
+    <b>Advertising &amp; Diagnostics:</b> If the Game shows advertisements (e.g. rewarded videos for checkpoint continues or double crystals, and interstitials), our ad partner Google AdMob processes your Google Advertising ID (GAID/AAID), IP address, and technical device signals for fraud detection, ad frequency capping, and ad delivery. We provide a Google User Messaging Platform (UMP) consent dialog so you can manage your personalized/non-personalized ad choices at any time.
+  </li>
+  <li>
+    <span class="badge badge-green">Technical</span>
+    <b>Device &amp; Performance Data:</b> Device model, operating system version, screen resolution, locale/language, crash logs, and network status. We also use Firebase Remote Config to verify minimum app versions (<code>min_version</code>) and maintenance modes.
+  </li>
+  <li>
+    <span class="badge badge-yellow">Push</span>
+    <b>Notifications:</b> With your explicit permission (Android 13+ <code>POST_NOTIFICATIONS</code>), Firebase Cloud Messaging (FCM) tokens are used to send reminders for Daily Runs and Weekly Leagues. You can revoke notification permissions at any time in your device settings.
+  </li>
 </ul>
-<p>We do not knowingly collect your name, address, precise location or contacts.</p>
 
-<h2>2. How we use information</h2>
-<ul><li>To run the Game, save progress and provide rewards.</li><li>To fix bugs and improve performance and gameplay.</li><li>To show and measure ads, where applicable.</li></ul>
+<div class="box box-highlight">
+  <b>What we NEVER collect:</b> We do not collect your real name, home or physical address, precise GPS coordinates, telephone number, contacts/address book, photos, camera, microphone, or biometric data.
+</div>
 
-<h2>3. Third-party services</h2>
-<p>The Game may use third-party services such as Google Play Services, analytics / crash-reporting tools and advertising networks. These providers have their own privacy policies and process data under their own terms.</p>
+<h2>2. Offline Play &amp; Connectivity Policy</h2>
+<p>The initial levels of the game (World 1, Levels 1 and 2) can be played completely <b>offline</b> without any active internet connection or data transmission. Advanced campaign stages (World 1 Level 3+), Daily Runs, Weekly Leagues, the Shop, and Multiplayer modes require an active internet connection to communicate securely via HTTPS/TLS with our cloud services.</p>
 
-<h2>4. Children</h2>
-<p>The Game is not directed at children under 13. If you believe a child has provided us personal information, contact us and we will delete it.</p>
+<h2>3. Third-Party Services</h2>
+<p>The Game integrates trusted third-party SDKs provided by Google. These providers process data under their respective privacy policies:</p>
+<ul>
+  <li><b>Google Play Services &amp; Google Play Billing:</b> For core game services, achievements, and secure in-app payments. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>)</li>
+  <li><b>Google Firebase (Auth, Firestore, Cloud Messaging, Remote Config):</b> For cloud progression sync, push alerts, and configuration. (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy and Security</a>)</li>
+  <li><b>Google AdMob &amp; Google User Messaging Platform (UMP):</b> For rewarded/interstitial ads and GDPR/KVKK consent management. (<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Ads Privacy</a>)</li>
+</ul>
 
-<h2>5. Data retention and deletion</h2>
-<p>Gameplay data is kept on your device and, if enabled, in backup services. Uninstalling the Game removes local data. To request deletion of any data we hold, contact us below.</p>
+<h2>4. Children's Privacy &amp; Age Gate</h2>
+<p>Doodle Dash is rated <b>13+</b> on the Google Play Store and is designed as a fast-paced arcade runner for general audiences. The Game includes an <b>Age Gate</b> upon initial setup: for users under 13, ad personalization is automatically disabled in compliance with the Children's Online Privacy Protection Act (COPPA) and GDPR-K. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal data, please contact us and we will delete it immediately.</p>
 
-<h2>6. Security</h2>
-<p>We take reasonable measures to protect information, but no method of transmission or storage is completely secure.</p>
+<h2>5. Data Retention &amp; In-App Account Deletion</h2>
+<p>Your local gameplay data is retained until you uninstall the app or clear app data. In full compliance with Google Play Data Safety standards and Apple App Store Guideline 5.1.1(v), we provide two ways to permanently delete your data:</p>
 
-<h2>7. Changes</h2>
-<p>We may update this policy. The latest version will always be available on this page.</p>
+<div class="box box-highlight">
+  <b>In-App One-Click Deletion:</b> You can delete your account and all associated cloud data at any time from inside the game:
+  <ol style="margin-left:22px;margin-top:8px">
+    <li>Open <b>Settings</b> from the main menu.</li>
+    <li>Tap <b>"Delete Account &amp; Data"</b> (Hesabımı ve Verilerimi Sil).</li>
+    <li>Confirm the prompt.</li>
+  </ol>
+  This immediately and permanently erases your Firestore document (<code>players/{uid}</code>), all cloud progression, purchase tokens, your anonymous Firebase Auth account, and clears local device storage.
+</div>
 
-<h2>8. Contact</h2>
-<p><a href="mailto:you@example.com">you@example.com</a></p>
+<p>You may also contact us via email at <a href="mailto:appledint@gmail.com">appledint@gmail.com</a> to request manual verification or deletion of any stored data. We honor all verified deletion requests within 30 days.</p>
+
+<h2>6. Data Security</h2>
+<p>All communication between the Doodle Dash app and backend servers is encrypted in transit using industry-standard Transport Layer Security (TLS/HTTPS). We employ strict access controls to safeguard stored cloud records.</p>
+
+<h2>7. Changes to This Privacy Policy</h2>
+<p>We may update this Privacy Policy from time to time. The latest version will always be posted on this page with an updated revision date. Significant changes will be announced in-game or via store release notes.</p>
+
+<h2>8. Contact Us</h2>
+<p>If you have any questions, suggestions, or data privacy requests regarding Doodle Dash, please contact us:</p>
+<p><b>Email:</b> <a href="mailto:appledint@gmail.com">appledint@gmail.com</a></p>
+<p><b>Developer:</b> Doodle Dash Team</p>
+<a class="contact-btn" href="mailto:appledint@gmail.com">✉ Send Us an Email</a>
 </div>
 
 <!-- ================= TÜRKÇE ================= -->
 <div class="lg" id="tr">
 <h1>Gizlilik Politikası</h1>
 <p class="upd">Son güncelleme: 29 Kasım 2026</p>
-<p>Bu Gizlilik Politikası, Doodle Dash'i ("Oyun", "biz") Android'de oynadığınızda bilgilerinizin nasıl işlendiğini açıklar.</p>
+<p><b>Doodle Dash</b>'e ("Oyun", "biz", "bizim") hoş geldiniz. Oyuncularımıza sevimli, dinamik ve eğlenceli bir sonsuz koşu deneyimi sunarken, gizliliğinizi korumayı ve Android ile diğer platformlarda bilgilerin nasıl işlendiği konusunda tam şeffaflık sağlamayı taahhüt ediyoruz.</p>
 
-<h2>1. Topladığımız bilgiler</h2>
+<h2>1. Topladığımız ve İşlediğimiz Bilgiler</h2>
+<p>Oyunun kararlı çalışması, ilerlemenizin kaydedilmesi, isteğe bağlı ödüllü reklamların sunulması ve uygulama içi satın alımların desteklenmesi amacıyla aşağıdaki veri kategorileri işlenir:</p>
+
 <ul>
-  <li><b>Oyun verileri:</b> ilerleme, skor, bölüm, yıldız, oyun içi para birimi ve kozmetik seçimler. İlerlemenizi kaydetmek için saklanır.</li>
-  <li><b>Cihaz ve teknik veriler:</b> cihaz modeli, işletim sistemi sürümü, dil, çökme kayıtları ve performans verileri. Oyunun kararlı çalışması için kullanılır.</li>
-  <li><b>Reklam verileri:</b> Oyun reklam gösteriyorsa (ör. ödüllü videolar), reklam ortaklarımız reklam kimliği ve ilgili teknik verileri işleyebilir.</li>
+  <li>
+    <span class="badge badge-green">Oyun İlerlemesi</span>
+    <b>Oyun Verileri ve İlerleme:</b> Tamamlanan bölümler, toplanan yıldızlar (5 tatlı dünyada 150 yıldız), yüksek skorlar, kombo istatistikleri, toplanan havuç ve kristaller, kilidi açılan maskotlar (Mochi, Boba, Jelly, Pipo, Pango) ve stil/gardırop kozmetikleri. Bu bilgiler cihazınızda yerel olarak (SharedPreferences) saklanır ve internete bağlandığınızda buluta senkronize edilir.
+  </li>
+  <li>
+    <span class="badge badge-pink">Hesap</span>
+    <b>Sözde Anonim Kullanıcı Kimliği:</b> Oyunu oynamak için adınız, soyadınız, telefon numaranız veya sosyal medya hesabınızla kayıt olmanız gerekmez. Bulut senkronizasyonu aktif olduğunda Google Firebase Authentication, ilerlemenizi, başarımlarınızı ve yedeklerinizi Firebase Firestore üzerinde (<code>players/{uid}</code>) güvenle eşleştirmek amacıyla rastgele bir sözde anonim Kullanıcı Kimliği (UID) oluşturur.
+  </li>
+  <li>
+    <span class="badge badge-yellow">Ödeme</span>
+    <b>Uygulama İçi Satın Almalar (IAP):</b> Google Play Billing üzerinden oyun içi kristal paketleri, kostüm paketleri veya reklamsız mod satın aldığınızda ödeme işlemi doğrudan Google Play Store tarafından yürütülür. <b>Kredi kartı numaraları, banka bilgileri veya fatura adresleri tarafımızca asla toplanmaz, görülmez veya saklanmaz.</b> Google Play bize yalnızca satın alımınızı doğrulamak ve sanal öğeleri hesabınıza tanımlamak için satın alma belirteçleri (token), sipariş numarası ve ürün kimliğini iletir.
+  </li>
+  <li>
+    <span class="badge badge-pink">Reklam &amp; Analiz</span>
+    <b>Reklam ve Tanılama Verileri:</b> Oyun içerisinde reklam gösterildiğinde (ör. kontrol noktası canlanmaları veya 2x kristal ödüllü videolar, geçiş reklamları), reklam ortağımız Google AdMob sahtekarlık tespiti, sıklık sınırlandırması ve reklam sunumu amacıyla Google Reklam Kimliğinizi (GAID/AAID), IP adresinizi ve teknik cihaz parametrelerini işleyebilir. Google Kullanıcı Mesajlaşma Platformu (UMP) rıza formu sayesinde kişiselleştirilmiş veya kişiselleştirilmemiş reklam tercihlerinizi dilediğiniz an yönetebilirsiniz.
+  </li>
+  <li>
+    <span class="badge badge-green">Teknik</span>
+    <b>Cihaz ve Performans Verileri:</b> Cihaz modeli, işletim sistemi sürümü, ekran çözünürlüğü, dil/bölge ayarları, çökme logları ve bağlantı durumu. Ayrıca minimum sürüm denetimleri (<code>min_version</code>) ve bakım modları için Firebase Remote Config kullanılmaktadır.
+  </li>
+  <li>
+    <span class="badge badge-yellow">Bildirim</span>
+    <b>Anlık Bildirimler:</b> Açık onayınızla (Android 13+ <code>POST_NOTIFICATIONS</code> izni), Günlük Görevler (Daily Run) ve Haftalık Lig (Weekly League) hatırlatmaları için Firebase Cloud Messaging (FCM) belirteçleri kullanılır. Bildirim izinlerini dilediğiniz zaman cihaz ayarlarından kapatabilirsiniz.
+  </li>
 </ul>
-<p>Adınızı, adresinizi, kesin konumunuzu veya rehberinizi bilerek toplamayız.</p>
 
-<h2>2. Bilgileri nasıl kullanırız</h2>
-<ul><li>Oyunu çalıştırmak, ilerlemeyi kaydetmek ve ödülleri sunmak için.</li><li>Hataları gidermek, performansı ve oynanışı iyileştirmek için.</li><li>Uygunsa reklam göstermek ve ölçmek için.</li></ul>
+<div class="box box-highlight">
+  <b>Asla Toplamadığımız Bilgiler:</b> Gerçek adınız, ev/iş adresiniz, kesin GPS konumunuz, telefon numaranız, rehberiniz/kişileriniz, fotoğraflarınız, kameranız, mikrofonunuz veya biyometrik verileriniz kesinlikle toplanmaz ve talep edilmez.
+</div>
 
-<h2>3. Üçüncü taraf hizmetler</h2>
-<p>Oyun; Google Play Hizmetleri, analiz / çökme raporlama araçları ve reklam ağları gibi üçüncü taraf hizmetleri kullanabilir. Bu sağlayıcıların kendi gizlilik politikaları vardır ve verileri kendi şartlarına göre işlerler.</p>
+<h2>2. Çevrimdışı Oynanış ve Bağlantı Politikası</h2>
+<p>Oyunun başlangıç seviyeleri (Dünya 1, Seviye 1 ve 2) hiçbir internet bağlantısı gerektirmeden tamamen <b>çevrimdışı (offline)</b> oynanabilir ve bu esnada dışarıya hiçbir veri aktarımı yapılmaz. İleri seviyeler (Dünya 1 Seviye 3+), Günlük Görevler, Haftalık Lig, Mağaza ve Çok Oyunculu modlar güvenli HTTPS/TLS bağlantısı üzerinden bulut servislerimizle iletişim kurmak için aktif internet bağlantısı gerektirir.</p>
 
-<h2>4. Çocuklar</h2>
-<p>Oyun 13 yaşın altındaki çocuklara yönelik değildir. Bir çocuğun bize kişisel bilgi verdiğini düşünüyorsanız bizimle iletişime geçin, bu bilgileri sileriz.</p>
+<h2>3. Üçüncü Taraf Hizmet Sağlayıcılar</h2>
+<p>Oyun, Google tarafından sağlanan güvenilir üçüncü taraf SDK'ları kullanır. Bu sağlayıcılar verileri kendi gizlilik politikaları çerçevesinde işler:</p>
+<ul>
+  <li><b>Google Play Hizmetleri &amp; Google Play Billing:</b> Temel oyun servisleri, başarımlar ve güvenli uygulama içi ödemeler. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a>)</li>
+  <li><b>Google Firebase (Auth, Firestore, Cloud Messaging, Remote Config):</b> Bulut ilerleme senkronizasyonu, anlık bildirimler ve uzaktan yapılandırma. (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Gizlilik ve Güvenlik</a>)</li>
+  <li><b>Google AdMob &amp; Google UMP:</b> Ödüllü/geçiş reklamları ve KVKK/GDPR rıza yönetimi. (<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Reklam Gizliliği</a>)</li>
+</ul>
 
-<h2>5. Saklama ve silme</h2>
-<p>Oyun verileri cihazınızda ve etkinse yedekleme hizmetlerinde tutulur. Oyunu kaldırmak yerel verileri siler. Elimizdeki verilerin silinmesini talep etmek için aşağıdaki adresten bize ulaşın.</p>
+<h2>4. Çocukların Gizliliği ve Yaş Kapısı (Age Gate)</h2>
+<p>Doodle Dash, Google Play Store'da <b>13+</b> olarak derecelendirilmiş olup genel kitleye hitap eden yüksek tempolu bir arcade koşu oyunudur. Oyunda ilk açılışta bir <b>Yaş Kapısı (Age Gate)</b> bulunur: 13 yaşından küçük kullanıcılar için reklam kişiselleştirmesi otomatik olarak kapatılır ve COPPA ile GDPR-K kurallarına tam uyum sağlanır. 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamayız. Bir çocuğun bize kişisel veri ilettiğini düşünüyorsanız, lütfen bizimle iletişime geçin; ilgili veriler derhal silinecektir.</p>
 
-<h2>6. Güvenlik</h2>
-<p>Bilgileri korumak için makul önlemler alırız; ancak hiçbir iletim veya saklama yöntemi tamamen güvenli değildir.</p>
+<h2>5. Veri Saklama ve Oyun İçi Doğrudan Hesap Silme</h2>
+<p>Cihazınızdaki yerel veriler siz oyunu silene veya uygulama verilerini temizleyene kadar saklanır. Google Play Veri Güvenliği ve Apple App Store 5.1.1(v) kuralına tam uyum kapsamında, verilerinizi kalıcı olarak silmeniz için iki yöntem sunuyoruz:</p>
+
+<div class="box box-highlight">
+  <b>Oyun İçi Tek Tıkla Hesap ve Veri Silme:</b> Dilediğiniz an oyun içinden hesabınızı ve tüm bulut verilerinizi silebilirsiniz:
+  <ol style="margin-left:22px;margin-top:8px">
+    <li>Ana menüden <b>Ayarlar</b> (Settings) paneline girin.</li>
+    <li><b>"Hesabımı ve Verilerimi Sil"</b> butonuna dokunun.</li>
+    <li>Onay penceresini onaylayın.</li>
+  </ol>
+  Bu işlem Firestore üzerindeki oyuncu belgenizi (<code>players/{uid}</code>), bulut ilerlemenizi, satın alma kayıtlarınızı, anonim Firebase Auth hesabınızı kalıcı olarak siler ve cihazdaki yerel verileri sıfırlar.
+</div>
+
+<p>Ayrıca <a href="mailto:appledint@gmail.com">appledint@gmail.com</a> adresine e-posta göndererek kayıtlı tüm verilerinizin silinmesini talep edebilirsiniz. Doğrulanmış silme talepleri en geç 30 gün içinde tamamlanır.</p>
+
+<h2>6. Veri Güvenliği</h2>
+<p>Doodle Dash uygulaması ile sunucular arasındaki tüm veri iletişimi endüstri standardı Taşıma Katmanı Güvenliği (TLS/HTTPS) ile şifrelenir. Bulut kayıtlarının korunması için sıkı erişim kontrolleri uygulanmaktadır.</p>
 
 <h2>7. Değişiklikler</h2>
-<p>Bu politikayı güncelleyebiliriz. En güncel sürüm her zaman bu sayfada yer alır.</p>
+<p>Bu Gizlilik Politikasını zaman zaman güncelleyebiliriz. En güncel sürüm her zaman güncellenme tarihiyle birlikte bu sayfada yayınlanacaktır. Önemli değişiklikler oyun içi bildirimler veya mağaza sürüm notları aracılığıyla duyurulur.</p>
 
 <h2>8. İletişim</h2>
-<p><a href="mailto:you@example.com">you@example.com</a></p>
+<p>Doodle Dash ile ilgili her türlü soru, geri bildirim veya gizlilik talebiniz için bizimle iletişime geçebilirsiniz:</p>
+<p><b>E-posta:</b> <a href="mailto:appledint@gmail.com">appledint@gmail.com</a></p>
+<p><b>Geliştirici:</b> Doodle Dash Team</p>
+<a class="contact-btn" href="mailto:appledint@gmail.com">✉ Bize E-posta Gönderin</a>
 </div>
 </div>
 <script>
