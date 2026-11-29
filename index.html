@@ -81,11 +81,8 @@ h1,h2,h3,.display{font-family:var(--display);font-variation-settings:"wdth" 88;l
 .visual{position:relative;display:grid;place-items:center;min-height:320px}
 
 /* Doodle Dash: şekerli, kalın gölgeli */
-#doodledash .btn,#doodledash .shot{box-shadow:5px 5px 0 var(--b)}
-#doodledash .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;transform:rotate(-2.5deg)}
-#doodledash .shot{border-radius:20px;border:3px solid var(--fg);overflow:hidden;background:#2a1050;aspect-ratio:9/16}
-#doodledash .shot:nth-child(2){transform:translateY(26px)}
-#doodledash .shot img{width:100%;height:100%;object-fit:cover}
+#doodledash .btn{box-shadow:5px 5px 0 var(--b)}
+#doodledash .visual img{width:min(440px,92%);height:auto;transform:rotate(-3deg);filter:drop-shadow(0 22px 28px rgba(0,0,0,.4))}
 #doodledash h2{color:var(--a)}
 /* Simgeler */
 .visual img.icon{width:min(300px,72%);border-radius:22%}
@@ -136,7 +133,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .world.flip .wrap>.copy{order:0}
   .stage{max-width:340px}
   .bar nav a.hide-sm{display:none}
-  #doodledash .shots{max-width:420px;margin-inline:auto}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -199,11 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </div>
     </div>
     <div class="visual">
-      <div class="shots">
-        <div class="shot"><img src="https://applendit.github.io/doodledash/assets/s01.jpg" alt="Doodle Dash oyun ekranı" loading="lazy" onerror="this.remove()"></div>
-        <div class="shot"><img src="https://applendit.github.io/doodledash/assets/s04.jpg" alt="Doodle Dash oyun ekranı" loading="lazy" onerror="this.remove()"></div>
-        <div class="shot"><img src="https://applendit.github.io/doodledash/assets/s07.jpg" alt="Doodle Dash oyun ekranı" loading="lazy" onerror="this.remove()"></div>
-      </div>
+      <img src="https://applendit.github.io/doodledash/assets/mascot.png" alt="Mochi tavşan">
     </div>
   </div>
 </section>
